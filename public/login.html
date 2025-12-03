@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bejelentkezés</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="header">
+        <div style="display:flex;gap:12px;align-items:center"><div class="logo">EN</div><div><div style="font-weight:700">Edzésnapló</div><div class="small">Bejelentkezés</div></div></div>
+      </div>
+      <label>Email</label>
+      <input id="email" class="input" type="email" />
+      <label>Jelszó</label>
+      <input id="password" class="input" type="password" />
+      <div style="height:10px"></div>
+      <button id="loginBtn" class="btn">Bejelentkezés</button>
+      <p class="small" style="margin-top:10px">Nincs fiókod? <a href="register.html" style="color:var(--accent)">Regisztrálj</a></p>
+      <p id="error" class="small" style="color:var(--danger)"></p>
+    </div>
+    <div class="card">
+      <h3>Gyors</h3>
+      <p class="small">Jelentkezz be és kezd el rögzíteni az edzéseket.</p>
+    </div>
+  </div>
+
+  <script>
+    const API = "/api";
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const err = document.getElementById("error"); err.textContent = "";
+      if (!email || !password) { err.textContent = "Töltsd ki az összes mezőt"; return; }
+      try {
+        const res = await fetch(`${API}/login`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email,password})});
+        const data = await res.json();
+        if (!res.ok) { err.textContent = data.message || "Hiba"; return; }
+        localStorage.setItem("user", JSON.stringify(data.user));
+        location.href = "index.html";
+      } catch (e) { err.textContent = "Hálózati hiba"; }
+    });
+  </script>
+</body>
+</html>

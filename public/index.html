@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Edzésnapló</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="header">
+        <div style="display:flex;gap:12px;align-items:center"><div class="logo">EN</div><div><div style="font-weight:700">Edzésnapló</div><div class="small">Kezeld az edzéseidet</div></div></div>
+        <div>
+          <div id="userEmail" class="small"></div>
+          <button id="logoutBtn" class="btn ghost">Kijelentkezés</button>
+        </div>
+      </div>
+
+      <label>Dátum</label>
+      <input id="date" class="input" type="date" />
+      <label>Időtartam (perc)</label>
+      <input id="duration" class="input" type="number" min="1" />
+      <label>Megjegyzés</label>
+      <textarea id="notes" class="input" rows="2"></textarea>
+      <div style="height:10px"></div>
+      <button id="addWorkoutBtn" class="btn">Új edzés hozzáadása</button>
+      <p id="formError" class="small" style="color:var(--danger)"></p>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+      <h3>Edzéseid</h3>
+      <div id="workoutsList" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h3>Statisztika</h3>
+      <div class="small">Összes idő: <span id="totalTime">0</span> perc</div>
+      <canvas id="weeklyChart" height="120" style="margin-top:12px"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
